@@ -42,6 +42,7 @@ const NewApprovalButton = ({
   approvalLabel = "Approve",
   postLabel = "Ajukan",
   onError = () => {},
+  submitTrigger=null
 }) => {
   const save_state = useOverlayState();
   const req_state = useOverlayState();
@@ -69,6 +70,10 @@ const NewApprovalButton = ({
         qc.invalidateQueries({ queryKey: [...queryKey] });
       }
       closeState();
+      if (submitTrigger) {
+        submitTrigger()
+      }
+
     },
     onError: (er) => {
       toast.danger({ message: "Gagal", description: er.message });
@@ -83,6 +88,9 @@ const NewApprovalButton = ({
         qc.invalidateQueries({ queryKey: [...queryKey] });
       }
       closeState();
+      if (submitTrigger) {
+        submitTrigger()
+      }
     },
     onError: (er) => {
       toast.danger({ message: "Gagal", description: er.message });

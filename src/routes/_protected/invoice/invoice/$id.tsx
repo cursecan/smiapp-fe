@@ -20,6 +20,8 @@ import BaKesepakatanModal from '../-components/BaKesepakatanModal'
 import InvoiceModalPreview from '../-components/InvoiceModalPreview'
 import KwitansiModal from '../-components/KwitansiModal'
 import DownloadButton from '../../../../components/buttons/DownloadButton'
+import DateInput from '../../../../components/input/DateInput'
+import NewApprovalButton from '../../../../components/buttons/NewApprovalButtons'
 export const Route = createFileRoute('/_protected/invoice/invoice/$id')({
   component: RouteComponent,
 })
@@ -36,7 +38,9 @@ function RouteComponent() {
 
   
   const {canApprove, canEdit, stepApprovals} = useSchema(data)
-  const {control, handleSubmit, reset, getValues, formState: {isValid}} = useForm({resolver: zodResolver(useInvoiceSchema), mode: "onChange", defaultValues: data || {}})
+  const form = useForm({resolver: zodResolver(useInvoiceSchema), mode: "onChange", defaultValues: data || {}})
+  const {control, handleSubmit, reset, getValues, formState: {isValid}} = form
+
 
   const qc = useQueryClient()
   const updateTimer = useRef(null)
@@ -86,11 +90,11 @@ function RouteComponent() {
 
 
 
-  // useEffect(() => {
-  //   if (data) {
-  //     reset({...data})
-  //   }
-  // }, [data, reset])
+  useEffect(() => {
+    if (data) {
+      reset({...data})
+    }
+  }, [data, reset])
 
 
 
@@ -113,27 +117,63 @@ function RouteComponent() {
 
 
       <div className="flex gap-6 px-6">
-        <div className="flex-1">
+        <div className="flex-1 space-y-6">
           <Card>
             <Card.Content>
-              {/* <Surface className='space-y-4'>
+              <Surface className='space-y-4'>
                 <Controller
-                  name='nomor_invoice'
+                  name='nomor_invoice_display'
                   control={control}
                   render={({field}) => (
-                    <InputText readOnly value={field.value||''} onChange={(e) => field.onChange(e.target.value)} {...field} label={'No. Invoice'} />
+                    <InputText
+                      disabled={!canEdit}
+                      value={field.value||''} 
+                      onChange={(e) => field.onChange(e.target.value)} {...field} 
+                      label={'No. Invoice'}
+                      desription={data?.nomor_invoice !== data?.nomor_invoice_display && `Original Invoice ${data?.nomor_invoice}`}
+                    />
                   )}
                 />
-                <InputText readOnly value={data?.opr.penawaran.nama_project} label={'Pekerjaan'} />
-                <div className="grid grid-cols-2 gap-3">
+                <Controller
+                  name='tgl_invoice'
+                  control={control}
+                  render={({field}) => (
+                    <DateInput isDisabled={!canEdit} label={'Tanggal Invoice'} value={field.value} onChange={(e) => field.onChange(e)} />
+                  )}
+                />
+                {/* <InputText readOnly value={data?.opr.penawaran.nama_project} label={'Pekerjaan'} /> */}
+                {/* <div className="grid grid-cols-2 gap-3">
                   <InputText readOnly value={data?.customer.full_name} label={'Penerima'} />
                   <InputText readOnly value={data?.customer.company?.company_name} label={'Organisasi'} />
                 </div>
                 <div className="flex">
                   <CurrencyInput readOnly label={'Nominal'} value={data?.nominal} />
+                </div> */}
+                <div className="flex">
+                  <NewApprovalButton
+                    form={form} // 👈 Oper seluruh object form ke ApprovalButtons
+                    noValidationSave={true} // Boleh simpan draft tanpa validasi ketat
+                    saveOnly
+                    isCanApprove={false}
+                    isCanEdit={canEdit}
+                    queryKey={['invoice-detail', id]}
+                    approvalLabel="Req. Approval Penawaran"
+                    // Service API untuk update/edit draft
+                    saveFn={(payload) => useInvoiceService.update(id, payload)}
+                    // Service API untuk submit approval
+                    // submitFn={(payload) => usePenawaranService.submit(id, payload)}
+                    onError={(errs) => console.log("Form Validation Errors:", errs)}
+                    submitTrigger={() => {
+                      generateMutation.mutate()
+                    }}
+                  />
                 </div>
-              </Surface> */}
-              
+              </Surface>
+            </Card.Content>
+          </Card>
+          <Card>
+            <Card.Content>
+                            
               <div className="flex justify-center">
                 <div className="">
                   <RichTextEditor editable={canEdit} content={data?.invoice_html} onUpdate={onHandleUpdateInvoice} />
@@ -197,11 +237,7 @@ function RouteComponent() {
             {/* <InvoiceModalPreview data={data} />
             <KwitansiModal data={data}/>
             <BaKesepakatanModal data={data} /> */}
-            {
-              canEdit && (
-                <SubmitButton fullWidth className={'bg-danger'} isLoading={generateMutation.isPending} label='Re-Generate Invoice' onPress={() => generateMutation.mutate()} />
-              )
-            }
+            {/* <SubmitButton fullWidth className={'bg-danger'} isLoading={generateMutation.isPending} label='Re-Generate Invoice' onPress={() => generateMutation.mutate()} /> */}
             <DownloadButton fullWidth className={'bg-success'} label='Download Invoice' filename={`invoice-${id}.pdf`} urlFetch={`invoice/invoice/${id}/download/`} />
             <DownloadButton fullWidth label='Download Kwitansi' filename={`kwitansi-${id}.pdf`} urlFetch={`invoice/invoice/${id}/kwitansi/`} />
             <DownloadButton fullWidth className={'bg-warning'} label='Download BA Kesepakatan Harga' filename={`ba-kesepakatan-${id}.pdf`} urlFetch={`invoice/invoice/${id}/ba/`} />
