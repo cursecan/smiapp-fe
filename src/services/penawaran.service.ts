@@ -23,6 +23,9 @@ export const usePenawaranService = {
     items: (id) => {
         return api.get(`/komersial/penawaran/${id}/items/`)
     },
+    holdba: (id) => {
+        return api.post(`/komersial/penawaran/${id}/toggle_ba_hold/`)
+    },
     append_kapal: (id, payload) => {
         return api.post(`/komersial/penawaran/${id}/append-kapal/`, payload)
     },

@@ -35,6 +35,7 @@ import { DynamicComboBoxMultiple } from '../../../../components/input/DynamicCom
 import { DynamicComboBoxSingle } from '../../../../components/input/SimpleSingleComboBox'
 import NewApprovalButton from '../../../../components/buttons/NewApprovalButtons'
 import TabsPekerjaan from '../-components/penawaran/TabsPekerjaan'
+import CheckboxInput from '../../../../components/input/CheckboxInput'
 // import MultiComboBox from '../../../../components/input/MultiComboBox'
 
 interface Pelabuhan {
@@ -89,6 +90,18 @@ function RouteComponent() {
       qc.invalidateQueries({queryKey: ['detail-penawaran', id]})
     }
   })
+
+
+  const mutate_hold_ba = useMutation({
+    mutationFn: () => usePenawaranService.holdba(id),
+    onSuccess: () => {
+      qc.invalidateQueries({queryKey: ['detail-penawaran', id]})
+    }
+  })
+
+  const handletoggleholdba = () => {
+    mutate_hold_ba.mutate()
+  }
 
 
   const handleAppendKapal = (e) => {
@@ -259,6 +272,10 @@ function RouteComponent() {
                     <TextArea disabled={!canEdit} fullWidth placeholder='Catatan...' value={field.value} onChange={(e) => field.onChange(e.target.value)} />
                   )}
                 />
+              </div>
+
+              <div className="">
+                <CheckboxInput label="Tahan Proses BA" value={data?.is_ba_hold} onChange={handletoggleholdba} />
               </div>
 
               <div className="flex">
