@@ -1,8 +1,10 @@
-import { id } from "zod/v4/locales"
 import { useAuth } from "../auth/AuthProvider"
 
 export const useSchema = (schema) => {
-    const approval  = schema?.approvals.at(0)
+  const clean_schema = {...schema}
+
+
+    const approval  = clean_schema?.approvals?.at(0)
     const userApprovals = approval?.approval_by
 
 
@@ -10,20 +12,22 @@ export const useSchema = (schema) => {
     
     
     const userInApproval = userApprovals?.includes(user?.id)
-    
+
+  
     const canEdit = userInApproval && approval?.can_edit && !approval?.completed
     const canApprove = userInApproval && approval?.can_approve && !approval?.completed
+    
 
-    const hasAuth = userInApproval
+    const hasAuth = userInApproval || clean_schema?.create_by === user?.id || clean_schema?.create_by?.id === user?.id
 
     const canRevise = approval?.can_revise_by && approval?.can_revise_by === user?.id
 
-    const stepper = schema?.stepper || []
+    const stepper = clean_schema?.stepper || []
 
     const record = stepper.filter(i => i.approved_at).map((i, index) => {
         let name = i.name
         if (index > 0 && i.is_approve) {
-            if (!schema?.stepper.at(index-1).is_approve) {
+            if (!clean_schema?.stepper.at(index-1).is_approve) {
                 name = 'Revisi'
             }
         }
@@ -32,7 +36,7 @@ export const useSchema = (schema) => {
     })
 
     const idleStep = stepper.filter(i => !i.approved_at).map(i => {
-      if (i.step === schema?.approvals?.at(0)?.step) {
+      if (i.step === clean_schema?.approvals?.at(0)?.step) {
     
         return {...i, active: true}
       }
@@ -45,7 +49,7 @@ export const useSchema = (schema) => {
       ...record, ...idleStep
     ]
 
-    const currentStep = schema?.approvals?.at(0)
+    const currentStep = clean_schema?.approvals?.at(0)
     
 
   return {

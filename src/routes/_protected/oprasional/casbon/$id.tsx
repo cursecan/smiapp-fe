@@ -3,7 +3,6 @@ import { createFileRoute, useNavigate, useParams } from '@tanstack/react-router'
 import { useCasbonService } from '../../../../services/oprasional/casbonService'
 import HeaderPage from '../../../../components/HeaderPage'
 import { Alert, Breadcrumbs, Button, Card, Checkbox, CheckboxGroup, Description, Label, Surface, Table, TextArea, TextField } from '@heroui/react'
-import OperasionalComboBox from '../../../../components/input/OperasionalComboBox'
 import SelectComponent from '../../../../components/input/SelectComponent'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -46,7 +45,7 @@ function RouteComponent() {
 
   const {control, reset, handleSubmit, getValues, formState:{isValid}} = useForm({resolver: zodResolver(useCasbonSchema), mode:'onChange', defaultValues: data || {}})
 
-  const { canApprove, canEdit, stepApprovals } = useSchema(data)
+  const { canApprove, canEdit, stepApprovals, hasAuth } = useSchema({...data})
   
   const qc = useQueryClient()
   const change_suppli_mutation = useMutation({
@@ -107,26 +106,26 @@ function RouteComponent() {
                 render={({field}) => (
                   <CheckboxGroup isReadOnly value={field.value ?? []} onChange={(e) => field.onChange(e)} className={'flex flex-row gap-10'}>
                       <Checkbox value='pembayaran'>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
                         <Checkbox.Content>
+                          <Checkbox.Control>
+                            <Checkbox.Indicator />
+                          </Checkbox.Control>
                           <Label>Pembayaran</Label>
                         </Checkbox.Content>
                       </Checkbox>
                       <Checkbox value='casbon'>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
                         <Checkbox.Content>
+                          <Checkbox.Control>
+                            <Checkbox.Indicator />
+                          </Checkbox.Control>
                           <Label>Casbon</Label>
                         </Checkbox.Content>
                       </Checkbox>
                       <Checkbox value='petty_cash'>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
                         <Checkbox.Content>
+                          <Checkbox.Control>
+                            <Checkbox.Indicator />
+                          </Checkbox.Control>
                           <Label>Petty Cash</Label>
                         </Checkbox.Content>
                       </Checkbox>
@@ -229,7 +228,7 @@ function RouteComponent() {
           </Card.Content>
         </Card>
 
-        <ListTagihan casbon={data} canEdit={canEdit} />
+        <ListTagihan casbon={data} canEdit={canEdit} hasAuth={hasAuth} />
 
 
         <div className="flex items-center gap-3 justify-end">

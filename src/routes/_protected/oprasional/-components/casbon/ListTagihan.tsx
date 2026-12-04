@@ -10,7 +10,7 @@ import CurrencyInput from "../../../../../components/input/CurrencyInput"
 import ModalComponent from "../../../../../components/modals/ModalComponent"
 import ChangeTotalInvModal from "./ChangeTotalInvModal"
 
-const ListTagihan = ({casbon, canEdit=false}) => {
+const ListTagihan = ({casbon, canEdit=false, hasAuth=false}) => {
     const { id } = useParams({from: '/_protected/oprasional/casbon/$id'})
     const {data} = useQuery({
         queryKey: ['tagihan-list'],
@@ -84,7 +84,7 @@ const ListTagihan = ({casbon, canEdit=false}) => {
                                 {
                                     data?.map(i => {
                                         return (
-                                            <ItemTagihan canEdit={canEdit} key={i.id} item={i} />
+                                            <ItemTagihan canEdit={canEdit} hasAuth={hasAuth} key={i.id} item={i} />
                                         )
                                     })
                                 }

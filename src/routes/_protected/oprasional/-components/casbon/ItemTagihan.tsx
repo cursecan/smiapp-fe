@@ -1,4 +1,3 @@
-import { File } from "@gravity-ui/icons"
 import { CloseButton, Description, Label, Table } from "@heroui/react"
 import { formatSimpleDate2 } from "../../../../../utils/dateFormat"
 import { formatRupiah } from "../../../../../utils/formatCurrency"
@@ -8,7 +7,7 @@ import { useToast } from "../../../../../lib/useToast"
 import UpdateTagihanModal from "./UpdateTagihanModal"
 import UploadDokumen from "./UploadDokumen"
 
-const ItemTagihan = ({item, canEdit=false}) => {
+const ItemTagihan = ({item, canEdit=false, hasAuth=false}) => {
     const qc = useQueryClient()
     const toast = useToast()
 
@@ -52,7 +51,7 @@ const ItemTagihan = ({item, canEdit=false}) => {
                         queryKey={['tagihan-list']} 
                         patUrl={`/oprasional/tagihan/${item.id}/upload/`}
                         onDelete={() => onDropAttachmenHandle(item.id)}
-                        canEdit={canEdit}
+                        canEdit={canEdit || hasAuth}
                     />
                 </div>
             </Table.Cell>
@@ -63,10 +62,15 @@ const ItemTagihan = ({item, canEdit=false}) => {
                 {formatRupiah(item.nilai_tagihan)}
             </Table.Cell>
             <Table.Cell className={'truncate w-0'}>
-                <div className="flex items-center gap-2">
-                    <UpdateTagihanModal canEdit={canEdit} item={item} />
-                    <CloseButton isDisabled={!canEdit} onPress={() => onDropHandle(item.id)} />
-                </div>
+                {
+                    canEdit && (
+                        <div className="flex items-center gap-2">
+                            <UpdateTagihanModal canEdit={canEdit} item={item} />
+                            <CloseButton isDisabled={!canEdit} onPress={() => onDropHandle(item.id)} />
+                        </div>
+
+                    )
+                }
             </Table.Cell>
         </Table.Row>
     )
