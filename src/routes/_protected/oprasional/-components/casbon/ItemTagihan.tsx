@@ -33,11 +33,15 @@ const ItemTagihan = ({item, canEdit=false, hasAuth=false}) => {
 
 
     const onDropAttachmenHandle = (id) => {
-        dropAttachmentMutation.mutate(id)
+        if (confirm('Menghapus attachment dokumen casbon?')) {
+            dropAttachmentMutation.mutate(id)
+        }
     }
 
     const onDropHandle = (id) => {
-        dropMutatio.mutate(id)
+        if (confirm('Hapus item pekerjaan casbon?')) {
+            dropMutatio.mutate(id)
+        }
     }
 
     return (
