@@ -16,6 +16,7 @@ const ApprovalButtons = ({
     isCanEdit=false,
     isCanApprove=false,
     noValidationSave=false,
+    noValidationSubmit=false,
     approvalLabel='Approve',
     postLabel='Ajukan',
     onError=()=>{}
@@ -88,13 +89,16 @@ const ApprovalButtons = ({
             return
         }
 
+        alert('Harap lengkapi data dengan benar.')
         onError(errors)
     }
 
     const errorSubmit = (errors) => {
-        console.log(errors, 'errors');
-        console.log(form.getValues());
-        
+        if (noValidationSubmit) {
+            const data = form.getValues()
+            submit_mutation.mutate(data)
+            return
+        }
         
         alert('Harap lengkapi data dengan benar.')
         onError(errors)

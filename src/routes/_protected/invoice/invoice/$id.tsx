@@ -216,6 +216,7 @@ function RouteComponent() {
                   canEdit && (
                     <ApprovalButtons
                       noValidationSave
+                      noValidationSubmit
                       postOnly
                       isCanApprove={canApprove}
                       form={{handleSubmit, getValues, isValid}}
