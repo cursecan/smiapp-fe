@@ -95,8 +95,7 @@ const ApprovalButtons = ({
 
     const errorSubmit = (errors) => {
         if (noValidationSubmit) {
-            const data = form.getValues()
-            submit_mutation.mutate(data)
+            submit_mutation.mutate({...appform, is_approve: !appform.is_decline})
             return
         }
         
