@@ -1,4 +1,4 @@
-import {  Envelope, Persons, House, MapPin, Bell, Circles5Random, Rocket, Flask, LogoDocker, Megaphone, Mug, ArrowRightFromSquare, CircleDollar, Layers3Diagonal, DisplayPulse } from "@gravity-ui/icons"
+import {  Envelope, Persons, House, MapPin, Bell, Circles5Random, Rocket, Flask, LogoDocker, Megaphone, Mug, ArrowRightFromSquare, CircleDollar, Layers3Diagonal, DisplayPulse, PersonMagnifier } from "@gravity-ui/icons"
 import { useAuth } from "../auth/AuthProvider"
 import { Avatar, Badge, Button, Description, Label, Popover, Surface } from "@heroui/react"
 import { Link, useLocation, useNavigate } from "@tanstack/react-router"
@@ -72,6 +72,12 @@ const AssideBar = () => {
                                 <NavButton active={location.pathname.includes('/maintenance4')} onPress={() => navigate({to: '/maintenance'})} icon={<Mug />} name={'Jenis Pekerjaan'} />
                             </div>
                         </li> */}
+                        <li className="text-xs mb-2">
+                            <div className="text-xs mb-2">User</div>
+                            <div className="space-y-0">
+                                <NavButton active={location.pathname.includes('/profile')} to={'/profile'} onPress={() => navigate({to: '/profile'})} icon={<PersonMagnifier />} name={'Profile'} />
+                            </div>
+                        </li>
                         <li className="text-gray-400">
                             <div className="text-xs mb-2">Settings</div>
                             <div className="space-y-1">

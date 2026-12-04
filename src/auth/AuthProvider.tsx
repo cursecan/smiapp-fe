@@ -18,6 +18,10 @@ export function AuthProvider({children}) {
         // Process login
     }
 
+    const changeUser = async (e) => {
+        await fetchProfile()
+    }
+
     const logout = async () => {
         // Logout
         
@@ -43,7 +47,7 @@ export function AuthProvider({children}) {
     }, [])
 
     return (
-        <AuthContext.Provider value={{user, loading, login, logout, isAuthenticated: !!user}}>
+        <AuthContext.Provider value={{user, loading, changeUser, login, logout, isAuthenticated: !!user}}>
             {children}
         </AuthContext.Provider>
     )

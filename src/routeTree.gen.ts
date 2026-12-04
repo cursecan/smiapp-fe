@@ -16,6 +16,7 @@ import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProtectedMaintenanceRouteImport } from './routes/_protected/maintenance'
 import { Route as ProtectedDashboardRouteImport } from './routes/_protected/dashboard'
+import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index'
 import { Route as ProtectedMonitoringIndexRouteImport } from './routes/_protected/monitoring/index'
 import { Route as ProtectedKomersialEmailRouteImport } from './routes/_protected/komersial/email'
 import { Route as ProtectedOprasionalPembayaranIndexRouteImport } from './routes/_protected/oprasional/pembayaran/index'
@@ -65,6 +66,11 @@ const ProtectedMaintenanceRoute = ProtectedMaintenanceRouteImport.update({
 const ProtectedDashboardRoute = ProtectedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => ProtectedRouteRoute,
+} as any)
+const ProtectedProfileIndexRoute = ProtectedProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
   getParentRoute: () => ProtectedRouteRoute,
 } as any)
 const ProtectedMonitoringIndexRoute =
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/maintenance': typeof ProtectedMaintenanceRoute
   '/komersial/email': typeof ProtectedKomersialEmailRoute
   '/monitoring/': typeof ProtectedMonitoringIndexRoute
+  '/profile/': typeof ProtectedProfileIndexRoute
   '/invoice/invoice/$id': typeof ProtectedInvoiceInvoiceIdRoute
   '/keuangan/expense/$id': typeof ProtectedKeuanganExpenseIdRoute
   '/komersial/penawaran/$id': typeof ProtectedKomersialPenawaranIdRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/maintenance': typeof ProtectedMaintenanceRoute
   '/komersial/email': typeof ProtectedKomersialEmailRoute
   '/monitoring': typeof ProtectedMonitoringIndexRoute
+  '/profile': typeof ProtectedProfileIndexRoute
   '/invoice/invoice/$id': typeof ProtectedInvoiceInvoiceIdRoute
   '/keuangan/expense/$id': typeof ProtectedKeuanganExpenseIdRoute
   '/komersial/penawaran/$id': typeof ProtectedKomersialPenawaranIdRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/_protected/maintenance': typeof ProtectedMaintenanceRoute
   '/_protected/komersial/email': typeof ProtectedKomersialEmailRoute
   '/_protected/monitoring/': typeof ProtectedMonitoringIndexRoute
+  '/_protected/profile/': typeof ProtectedProfileIndexRoute
   '/_protected/invoice/invoice/$id': typeof ProtectedInvoiceInvoiceIdRoute
   '/_protected/keuangan/expense/$id': typeof ProtectedKeuanganExpenseIdRoute
   '/_protected/komersial/penawaran/$id': typeof ProtectedKomersialPenawaranIdRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/komersial/email'
     | '/monitoring/'
+    | '/profile/'
     | '/invoice/invoice/$id'
     | '/keuangan/expense/$id'
     | '/komersial/penawaran/$id'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/komersial/email'
     | '/monitoring'
+    | '/profile'
     | '/invoice/invoice/$id'
     | '/keuangan/expense/$id'
     | '/komersial/penawaran/$id'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/_protected/maintenance'
     | '/_protected/komersial/email'
     | '/_protected/monitoring/'
+    | '/_protected/profile/'
     | '/_protected/invoice/invoice/$id'
     | '/_protected/keuangan/expense/$id'
     | '/_protected/komersial/penawaran/$id'
@@ -370,6 +382,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof ProtectedDashboardRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_protected/profile/': {
+      id: '/_protected/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProtectedProfileIndexRouteImport
       parentRoute: typeof ProtectedRouteRoute
     }
     '/_protected/monitoring/': {
@@ -492,6 +511,7 @@ interface ProtectedRouteRouteChildren {
   ProtectedMaintenanceRoute: typeof ProtectedMaintenanceRoute
   ProtectedKomersialEmailRoute: typeof ProtectedKomersialEmailRoute
   ProtectedMonitoringIndexRoute: typeof ProtectedMonitoringIndexRoute
+  ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute
   ProtectedInvoiceInvoiceIdRoute: typeof ProtectedInvoiceInvoiceIdRoute
   ProtectedKeuanganExpenseIdRoute: typeof ProtectedKeuanganExpenseIdRoute
   ProtectedKomersialPenawaranIdRoute: typeof ProtectedKomersialPenawaranIdRoute
@@ -513,6 +533,7 @@ const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
   ProtectedMaintenanceRoute: ProtectedMaintenanceRoute,
   ProtectedKomersialEmailRoute: ProtectedKomersialEmailRoute,
   ProtectedMonitoringIndexRoute: ProtectedMonitoringIndexRoute,
+  ProtectedProfileIndexRoute: ProtectedProfileIndexRoute,
   ProtectedInvoiceInvoiceIdRoute: ProtectedInvoiceInvoiceIdRoute,
   ProtectedKeuanganExpenseIdRoute: ProtectedKeuanganExpenseIdRoute,
   ProtectedKomersialPenawaranIdRoute: ProtectedKomersialPenawaranIdRoute,
