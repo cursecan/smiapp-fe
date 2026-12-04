@@ -45,7 +45,7 @@ function RouteComponent() {
 
   const {control, reset, handleSubmit, getValues, formState:{isValid}} = useForm({resolver: zodResolver(useCasbonSchema), mode:'onChange', defaultValues: data || {}})
 
-  const { canApprove, canEdit, stepApprovals, hasAuth } = useSchema({...data})
+  const { canApprove, canEdit, stepApprovals, hasAuth } = useSchema({...data, create_by: data?.assign_to})
   
   const qc = useQueryClient()
   const change_suppli_mutation = useMutation({
